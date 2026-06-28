@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Senhas</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#0f172a;
+    font-family:Arial;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:350px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    font-size:18px;
+    text-align:center;
+    margin:15px 0;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h2>Gerador de Senhas</h2>
+
+<input id="senha" readonly>
+
+<button onclick="gerar()">Gerar Senha</button>
+
+</div>
+
+<script>
+function gerar(){
+
+const caracteres=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+
+let senha="";
+
+for(let i=0;i<12;i++){
+    senha+=caracteres.charAt(
+        Math.floor(Math.random()*caracteres.length)
+    );
+}
+
+document.getElementById("senha").value=senha;
+
+}
+</script>
+
+</body>
+</html>
